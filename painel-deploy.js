@@ -7,7 +7,7 @@ const { exec } = require('child_process');
 const PORTA = 9000;
 
 // Pasta raiz onde ficam as pastas de cada sistema
-const PASTA_PROJETOS = '/home/wellington/projetos';
+const PASTA_PROJETOS = '/home/wellington/Documentos';
 
 // Mapeamento opcional de scripts específicos por sistema.
 // Se um projeto NÃO estiver listado aqui, o painel procura automaticamente
