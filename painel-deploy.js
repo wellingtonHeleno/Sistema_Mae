@@ -104,7 +104,7 @@ const HTML = `<!DOCTYPE html>
         <div class="card">
           <div class="card-header">
             <span class="card-title">\${p.nome}</span>
-                <span class="badge">${p.temConfig ? 'config_main.sh' : 'Sem config'}</span>
+             <span class="badge">\${p.temConfig ? 'config_main.sh' : 'Sem config'}</span>
           </div>
           <div class="actions">
             <button class="act btn-pull" onclick="executar('\${p.nome}', 'pull', this)">Pull Request</button>
