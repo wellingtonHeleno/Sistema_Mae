@@ -12,17 +12,7 @@ const PASTA_PROJETOS = '/home/wellington/Documentos';
 // Mapeamento opcional de scripts específicos por sistema.
 // Se um projeto NÃO estiver listado aqui, o painel procura automaticamente
 // por "build.sh" e "pull.sh" dentro da pasta do próprio projeto.
-const SCRIPTS_POR_PROJETO = {
-  'financeiro-web': {
-    pull: 'git pull origin main',
-    build: './deploy.sh', // ou: 'npm ci && npx ng build --configuration production'
-  },
-  'api-financeiro': {
-    pull: 'git pull origin main',
-    build: 'source venv/bin/activate && pip install -r requirements.txt && pm2 restart api-financeiro',
-  },
-};
-// ================================================
+
 
 function listarProjetos() {
   if (!fs.existsSync(PASTA_PROJETOS)) return [];
@@ -34,24 +24,19 @@ function listarProjetos() {
       const caminho = path.join(PASTA_PROJETOS, dir.name);
       return {
         nome: dir.name,
-        temGit: fs.existsSync(path.join(caminho, '.git')),
-        temBuildSh: fs.existsSync(path.join(caminho, 'build.sh')),
-        temPullSh: fs.existsSync(path.join(caminho, 'pull.sh')),
+        temConfig: fs.existsSync(path.join(caminho, 'config_main.sh')),
       };
     })
     .sort((a, b) => a.nome.localeCompare(b.nome));
 }
 
 function resolverComando(nomeProjeto, acao, caminhoProjeto) {
-  const custom = SCRIPTS_POR_PROJETO[nomeProjeto];
-  if (custom && custom[acao]) return custom[acao];
-
-  const scriptLocal = path.join(caminhoProjeto, `${acao}.sh`);
-  if (fs.existsSync(scriptLocal)) return `bash "${scriptLocal}"`;
-
-  if (acao === 'pull') return 'git pull';
-  return null;
+  const script = path.join(caminhoProjeto, 'config_main.sh');
+  if (!fs.existsSync(script)) return null;
+  return `bash "${script}" ${acao}`;
 }
+
+
 
 const HTML = `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -119,7 +104,7 @@ const HTML = `<!DOCTYPE html>
         <div class="card">
           <div class="card-header">
             <span class="card-title">\${p.nome}</span>
-            <span class="badge">\${p.temGit ? 'Git' : 'Local'}</span>
+                <span class="badge">${p.temConfig ? 'config_main.sh' : 'Sem config'}</span>
           </div>
           <div class="actions">
             <button class="act btn-pull" onclick="executar('\${p.nome}', 'pull', this)">Pull Request</button>
