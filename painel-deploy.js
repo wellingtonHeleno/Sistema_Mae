@@ -155,12 +155,12 @@ const server = http.createServer((req, res) => {
     return res.end(HTML);
   }
 
-  if (req.method === 'GET' && req.url === 'api/projetos') {
+  if (req.method === 'GET' && req.url === '/api/projetos') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify(listarProjetos()));
   }
 
-  if (req.method === 'POST' && req.url === 'api/executar') {
+  if (req.method === 'POST' && req.url === '/api/executar') {
     let body = '';
     req.on('data', (chunk) => (body += chunk));
     req.on('end', () => {
