@@ -91,7 +91,7 @@ const HTML = `<!DOCTYPE html>
 
   <script>
     async function carregar() {
-      const res = await fetch('/api/projetos');
+      const res = await fetch('api/projetos');
       const projetos = await res.json();
       const lista = document.getElementById('lista');
 
@@ -124,7 +124,7 @@ const HTML = `<!DOCTYPE html>
       log.textContent = 'Aguarde...';
 
       try {
-        const res = await fetch('/api/executar', {
+        const res = await fetch('api/executar', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ projeto, acao })
@@ -155,12 +155,12 @@ const server = http.createServer((req, res) => {
     return res.end(HTML);
   }
 
-  if (req.method === 'GET' && req.url === '/api/projetos') {
+  if (req.method === 'GET' && req.url === 'api/projetos') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify(listarProjetos()));
   }
 
-  if (req.method === 'POST' && req.url === '/api/executar') {
+  if (req.method === 'POST' && req.url === 'api/executar') {
     let body = '';
     req.on('data', (chunk) => (body += chunk));
     req.on('end', () => {
